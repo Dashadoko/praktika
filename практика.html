@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дарья Шамкова · Junior QA / C++ Developer</title>
+    <style>
+        /* ----- Общие ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1e293b;
+            padding: 32px 16px;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07), 0 8px 20px rgba(0, 0, 0, 0.03);
+            padding: 40px 44px;
+            transition: all 0.2s;
+        }
+
+        /* ----- Шапка + переключатель языка ----- */
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 18px;
+        }
+
+        .header-row h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #0b1b33;
+        }
+
+        .header-row h1 span {
+            color: #2563eb;
+        }
+
+        .lang-group {
+            display: flex;
+            gap: 6px;
+            background: #f1f4f9;
+            padding: 4px;
+            border-radius: 40px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-btn:hover {
+            color: #0b1b33;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #0b1b33;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ----- Профиль: текст + контакты (без фото) ----- */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+
+        .about h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0b1b33;
+        }
+
+        .about p {
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 18px;
+            max-width: 780px;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid #e9edf2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item strong {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .contact-item span {
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        /* ----- Вкладки ----- */
+        .tabs-wrapper {
+            margin-top: 8px;
+        }
+
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #0b1b33;
+            background: #f1f4f9;
+        }
+
+        .tab-btn.active {
+            background: #0b1b33;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(11, 27, 51, 0.08);
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0.4; transform: translateY(4px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- Карточки для контента ----- */
+        .card {
+            background: #fafcff;
+            border: 1px solid #eef2f6;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            transition: 0.15s;
+        }
+
+        .card:hover {
+            border-color: #d0d9e6;
+        }
+
+        .card-date {
+            font-size: 13px;
+            font-weight: 500;
+            color: #2563eb;
+            letter-spacing: 0.2px;
+            margin-bottom: 2px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0b1b33;
+            margin-bottom: 4px;
+        }
+
+        .card-desc {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-desc strong {
+            color: #1e293b;
+        }
+
+        .card-desc ul {
+            margin: 6px 0 0 18px;
+            padding-left: 4px;
+        }
+
+        .card-desc ul li {
+            margin-bottom: 2px;
+        }
+
+        /* ----- Адаптив ----- */
+        @media (max-width: 720px) {
+            .container {
+                padding: 24px 18px;
+            }
+
+            .profile-grid {
+                justify-items: center;
+                text-align: center;
+            }
+
+            .about p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .contact-cards {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 8px;
+            }
+
+            .tab-nav {
+                justify-content: center;
+            }
+
+            .tab-btn {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+
+            .header-row {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .lang-group {
+                align-self: center;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .container {
+                padding: 16px 12px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ШАПКА -->
+    <div class="header-row">
+        <h1>Дарья <span>Шамкова</span></h1>
+        <div class="lang-group">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </div>
+
+    <!-- ПРОФИЛЬ (без фото) -->
+    <div class="profile-grid">
+        <div class="about">
+            <h2 id="about-title">Junior QA / C++ Developer</h2>
+            <p id="about-text">
+                Ответственный и усидчивый специалист с аналитическим складом ума и навыками
+                программирования на C++. Обладаю хорошей математической подготовкой и пониманием
+                структур данных. Быстро осваиваю новые технологии, умею работать в команде и
+                находить нестандартные решения. Стремлюсь развиваться в области тестирования
+                и разработки высоконадёжного программного обеспечения.
+            </p>
+            <div class="contact-cards">
+                <div class="contact-item">
+                    <strong id="phone-label">Телефон</strong>
+                    <span id="phone-value">+375 29 570 51 79</span>
+                </div>
+                <div class="contact-item">
+                    <strong id="email-label">Почта</strong>
+                    <span id="email-value">d.a.shamkova@students.psu.by</span>
+                </div>
+                <div class="contact-item">
+                    <strong id="hobby-label">Интересы</strong>
+                    <span id="hobby-value">Танцы · Кулинария · Компьютерные игры</span>
+                </div>
+                <div class="contact-item">
+                    <strong>GitHub</strong>
+                    <span>github.com/dariashamkova</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКИ -->
+    <div class="tabs-wrapper">
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="education">Образование</button>
+            <button class="tab-btn" data-tab="skills">Навыки</button>
+            <button class="tab-btn" data-tab="projects">Проекты</button>
+            <button class="tab-btn" data-tab="activities">Активность</button>
+            <button class="tab-btn" data-tab="achievements">Достижения</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- ОБРАЗОВАНИЕ -->
+            <div class="tab-pane active" id="education">
+                <div class="card">
+                    <div class="card-date" id="edu1-date">2026 — наст. время</div>
+                    <div class="card-title" id="edu1-title">Полоцкий государственный университет</div>
+                    <div class="card-desc" id="edu1-desc">
+                        Факультет информационных технологий, специальность «Программная инженерия» (1-й курс).
+                        <br><strong>Релевантные дисциплины:</strong> Дискретная математика, основы алгоритмизации
+                        и программирования (C++), базы данных, веб-технологии.
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-date" id="edu2-date">2026</div>
+                    <div class="card-title" id="edu2-title">Центр изучения иностранных языков</div>
+                    <div class="card-desc" id="edu2-desc">
+                        Курс английского языка — уровень A2 (повышение с Beginner).
+                    </div>
+                </div>
+            </div>
+
+            <!-- НАВЫКИ -->
+            <div class="tab-pane" id="skills">
+                <div class="card">
+                    <div class="card-title">Языки программирования</div>
+                    <div class="card-desc">
+                        <strong>C++</strong> — базовый уровень (алгоритмы, структуры данных, ООП) <br>
+                        <strong>Python</strong> — начальный уровень (основы синтаксиса)
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Базы данных</div>
+                    <div class="card-desc">
+                        <strong>SQL:</strong> SELECT, JOIN, WHERE, GROUP BY (PostgreSQL) <br>
+                        Проектирование и работа с реляционными БД
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Тестирование</div>
+                    <div class="card-desc">
+                        Теория тестирования (виды, уровни, техники тест-дизайна) ·
+                        написание тест-кейсов, чек-листов, баг-репортов ·
+                        Postman, Swagger, Jira
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Инструменты</div>
+                    <div class="card-desc">
+                        Git (clone, add, commit, push) · Chrome DevTools · Linux (базовые команды) <br>
+                        Английский язык — A2/B1 (чтение документации)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРОЕКТЫ -->
+            <div class="tab-pane" id="projects">
+                <div class="card">
+                    <div class="card-date">2026</div>
+                    <div class="card-title">Курсовая работа: «Спортсмены»</div>
+                    <div class="card-desc">
+                        <strong>Тема:</strong> Создание однотабличной базы данных для учёта спортивных достижений.
+                        <ul>
+                            <li>Спроектировала структуру таблицы (атрибуты: ФИО, вид спорта, достижения, год).</li>
+                            <li>Реализовала SQL-запросы для добавления, обновления и выборки данных.</li>
+                            <li>Создала простой интерфейс для работы с БД на C++.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-date">2026</div>
+                    <div class="card-title">Тестирование API (Pet-проект)</div>
+                    <div class="card-desc">
+                        <strong>Стек:</strong> Python, Postman, JSON, Git <br>
+                        <ul>
+                            <li>Создала коллекцию запросов для CRUD-операций в Postman.</li>
+                            <li>Написала 15 автотестов на JavaScript в Postman.</li>
+                            <li><strong>Результат:</strong> сократила время ручного тестирования API на 30%.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- АКТИВНОСТЬ -->
+            <div class="tab-pane" id="activities">
+                <div class="card">
+                    <div class="card-date">2025</div>
+                    <div class="card-title">Участник «Дебют 2025»</div>
+                    <div class="card-desc">Танцевальный номер на сцене университета.</div>
+                </div>
+            </div>
+
+            <!-- ДОСТИЖЕНИЯ -->
+            <div class="tab-pane" id="achievements">
+                <div class="card">
+                    <div class="card-date">2026</div>
+                    <div class="card-title">Курсовая работа</div>
+                    <div class="card-desc">
+                        Тема: «Спортсмены. Создание однотабличной базы данных».
+                        Разработала и защитила проект по базам данных.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    //  ПЕРЕВОДЫ (RU / EN)
+    // --------------------------------------------------------------
+    const translations = {
+        ru: {
+            'about-title': 'Junior QA / C++ Developer',
+            'about-text': 'Ответственный и усидчивый специалист с аналитическим складом ума и навыками программирования на C++. Обладаю хорошей математической подготовкой и пониманием структур данных. Быстро осваиваю новые технологии, умею работать в команде и находить нестандартные решения. Стремлюсь развиваться в области тестирования и разработки высоконадёжного программного обеспечения.',
+            'phone-label': 'Телефон',
+            'phone-value': '+375 29 570 51 79',
+            'email-label': 'Почта',
+            'email-value': 'd.a.shamkova@students.psu.by',
+            'hobby-label': 'Интересы',
+            'hobby-value': 'Танцы · Кулинария · Компьютерные игры',
+            // Образование
+            'edu1-date': '2026 — наст. время',
+            'edu1-title': 'Полоцкий государственный университет',
+            'edu1-desc': 'Факультет информационных технологий, специальность «Программная инженерия» (1-й курс).\nРелевантные дисциплины: Дискретная математика, основы алгоритмизации и программирования (C++), базы данных, веб-технологии.',
+            'edu2-date': '2026',
+            'edu2-title': 'Центр изучения иностранных языков',
+            'edu2-desc': 'Курс английского языка — уровень A2 (повышение с Beginner).',
+        },
+        en: {
+            'about-title': 'Junior QA / C++ Developer',
+            'about-text': 'A responsible and diligent specialist with an analytical mindset and C++ programming skills. I have strong mathematical background and understanding of data structures. I quickly learn new technologies, work well in a team, and find creative solutions. I strive to grow in quality assurance and high-reliability software development.',
+            'phone-label': 'Phone',
+            'phone-value': '+375 29 570 51 79',
+            'email-label': 'Email',
+            'email-value': 'd.a.shamkova@students.psu.by',
+            'hobby-label': 'Interests',
+            'hobby-value': 'Dancing · Cooking · Video games',
+            // Education
+            'edu1-date': '2026 — present',
+            'edu1-title': 'Polotsk State University',
+            'edu1-desc': 'Faculty of Information Technology, Software Engineering (1st year).\nRelevant courses: Discrete Mathematics, Algorithms and Programming (C++), Databases, Web Technologies.',
+            'edu2-date': '2026',
+            'edu2-title': 'Foreign Language Center',
+            'edu2-desc': 'English course — level A2 (upgraded from Beginner).',
+        }
+    };
+
+    // --------------------------------------------------------------
+    //  ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА
+    // --------------------------------------------------------------
+    function setLanguage(lang) {
+        const data = translations[lang];
+        if (!data) return;
+
+        for (const [id, value] of Object.entries(data)) {
+            const el = document.getElementById(id);
+            if (el) {
+                if (el.tagName === 'P' || el.tagName === 'DIV') {
+                    el.innerText = value;
+                } else {
+                    el.textContent = value;
+                }
+            }
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+    }
+
+    // --------------------------------------------------------------
+    //  ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+    // --------------------------------------------------------------
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+        const target = document.getElementById(tabId);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+    }
+
+    // --------------------------------------------------------------
+    //  ИНИЦИАЛИЗАЦИЯ
+    // --------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+        setLanguage('ru');
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+            });
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchTab(btn.dataset.tab);
+            });
+        });
+    });
+</script>
+</body>
+</html>
